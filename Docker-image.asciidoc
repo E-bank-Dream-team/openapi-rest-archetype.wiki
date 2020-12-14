@@ -1,0 +1,14 @@
++openapi-rest-archetype+ provides simple dockerfile that can be used to quickly build docker image with working application.
+
+= Building
+
+To build docker image, use following command invoked *from project's root folder*.
+
+    docker build -t <IMAGE_TAG> -f ./docker/Dockerfile .
+
+== Arguments
+
+You can embed following arguments inside docker image.
+
+* +DB_USER+, +DB_PASS+ - credentials for accessing DB in your environment
+* +SPRING_PROFILE+ - spring profile(s) to use in your enviroment

@@ -53,7 +53,7 @@ demo
             └───static-analysis         // <20>
 ----
 <1> Folder for example CI scripts.
-<2> Folder with example dockerfile for building basic docker image with application.
+<2> Folder with example https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Docker-image[dockerfile for building basic docker image] with application.
 <3> Spring configuration classes.
 <4> Spring controllers.
 <5> Subpackage with preconfigured logger.

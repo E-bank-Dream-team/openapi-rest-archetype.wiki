@@ -143,7 +143,7 @@ public class AppStatusController implements AppApi {
 }
 ....
 
-For more complicated endpoints, it is important to map entities (models) to generated xref:dto[Data Transfer Objects]. It can be done easily using link:https://mapstruct.org/[MapStruct] which generates mapping between similar objects. To see example mappers go to link:https://github.com/E-bank-Dream-team/openapi-rest-archetype/tree/main/src/main/resources/archetype-resources/src/main/java/mappers[mappers package].
+For more complicated endpoints, it is important to map entities (models) to generated xref:dto[Data Transfer Objects]. It can be done easily using link:https://mapstruct.org/[MapStruct] which generates mapping between similar objects. For examples go to link:https://github.com/E-bank-Dream-team/openapi-rest-archetype/tree/main/src/main/resources/archetype-resources/src/main/java/mappers[mappers package] and see link:https://github.com/E-bank-Dream-team/openapi-rest-archetype/blob/main/src/main/resources/archetype-resources/src/main/java/controllers/SampleController.java[SampleController] that uses a mapper.
 
 == Maven configuration
 

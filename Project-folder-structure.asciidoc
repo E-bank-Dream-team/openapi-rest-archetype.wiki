@@ -61,7 +61,7 @@ demo
 <7> DB model classes (entities).
 <8> https://docs.spring.io/spring-data/data-commons/docs/current/reference/html/#repositories[Spring repositories] for accessing DB data.
 <9> Subpackage with service layer.
-<10> Application properties and configuration files.
+<10> https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Configuration-files[Application properties and configuration files].
 <11> Folder with https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/OpenApi-specification-file[OpenApi specification] file.
 <12> DB scripts for mocking database with Flyway and H2 database.
 <13> Package for base classes for contract tests.

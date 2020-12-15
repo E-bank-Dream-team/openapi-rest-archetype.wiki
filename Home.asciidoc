@@ -1,0 +1,5 @@
+Welcome to the openapi-rest-archetype wiki!
+
+This archetype generates basic structure for OpenApi-based, documentation first approach, REST projects with contract tests and more.
+
+To see what is generated and to have a better understanding of all the features provided, see generated link:https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Project-folder-structure[project folder structure].

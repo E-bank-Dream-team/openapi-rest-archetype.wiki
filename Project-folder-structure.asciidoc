@@ -70,5 +70,5 @@ demo
 <16> Subpackage for Serenity base test and Serenity steps definitions.
 <17> Package for +service+ classes unit tests.
 <18> https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Configuration-files#test-configuration[Application properties and configuration files].
-<19> Folder for contract tests definitions.
-<20> Folder with configuration files for static analysis tools.
+<19> Folder for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Configuration-files#contract-tests[contract tests definitions].
+<20> Folder with https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Configuration-files#static-analysis[configuration files for static analysis tools].

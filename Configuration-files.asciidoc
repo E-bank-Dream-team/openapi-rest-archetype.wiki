@@ -1,0 +1,103 @@
+:toc:
+
+= Configuration files used in archetype-generated project
+
+== Runtime configuration
+
+Runtime configuration and properties files are stored under usual https://github.com/E-bank-Dream-team/openapi-rest-archetype/tree/main/src/main/resources/archetype-resources/src/main/resources[`src/main/resources/`] folder.
+
+NOTE: Under `src/main/resources/api/` folder, there is also an https://github.com/E-bank-Dream-team/openapi-rest-archetype/blob/main/src/main/resources/archetype-resources/src/main/resources/api/openapi.yml[OpenApi specification file] which is discussed in https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/OpenApi-specification-file[this page].
+
+Following features are configured.
+
+=== Properties
+
+Spring application properties are specified using conventional https://github.com/E-bank-Dream-team/openapi-rest-archetype/blob/main/src/main/resources/archetype-resources/src/main/resources[`application.properties`] files. Generated project uses https://docs.spring.io/spring-boot/docs/current/reference/html/spring-boot-features.html#boot-features-profiles[Spring Boot profiles feature], so additional `application-<profile>.properties` files are also present.
+
+=== DB scripts
+
+For database migrations, generated project uses https://flywaydb.org/[Flyway] and (for integration testing) in-memory https://www.h2database.com/html/main.html[H2 database]. DB migrations scripts can be found under https://github.com/E-bank-Dream-team/openapi-rest-archetype/tree/main/src/main/resources/archetype-resources/src/main/resources/db/migration[`db/migration/`] and https://github.com/E-bank-Dream-team/openapi-rest-archetype/tree/main/src/main/resources/archetype-resources/src/main/resources/db/populate[`db/populate/`] directories.
+
+=== Logging
+
+Preconfigured logger is configured using https://github.com/E-bank-Dream-team/openapi-rest-archetype/blob/main/src/main/resources/archetype-resources/src/main/resources/logback.xml[`logback.xml`] file.
+
+== Test configuration
+
+Configuration and properties files used during testing of application, are stored in usual https://github.com/E-bank-Dream-team/openapi-rest-archetype/tree/main/src/main/resources/archetype-resources/src/test/resources[`src/test/resources/`] directory.
+
+=== Architecture tests
+
+Architecture tests are configured in https://github.com/E-bank-Dream-team/openapi-rest-archetype/blob/main/src/main/resources/archetype-resources/src/test/resources/archunit.properties[`archunit.properties`] file.
+
+Architecture tests use also https://github.com/E-bank-Dream-team/openapi-rest-archetype/tree/main/src/main/resources/archetype-resources/src/test/resources/arch-unit-frozen[`arch-unit-frozen`] directory (configured in above properties file) for storing https://www.archunit.org/userguide/html/000_Index.html#_freezing_arch_rules[frozen tests].
+
+// TODO architecture tests description link
+
+=== Contract tests
+
+Contract tests definitions for testing REST controllers alignment with OpenApi specification are stored under https://github.com/E-bank-Dream-team/openapi-rest-archetype/tree/main/src/main/resources/archetype-resources/src/test/resources/contracts/rest[`contracts/rest/'] folder.
+
+// TODO contract tests description link
+
+=== Static analysis
+
+Static analysis configuration is stored under https://github.com/E-bank-Dream-team/openapi-rest-archetype/tree/main/src/main/resources/archetype-resources/src/test/resources/static-analysis[`static-analysis/`] folder. Folder contains rules for https://spotbugs.readthedocs.io/en/latest/introduction.html[spotbugs] (https://github.com/E-bank-Dream-team/openapi-rest-archetype/tree/main/src/main/resources/archetype-resources/src/test/resources/static-analysis/spotbugs-exclude.xml[`spotbugs-exclude.xml`]) and general properties file (https://github.com/E-bank-Dream-team/openapi-rest-archetype/blob/main/src/main/resources/archetype-resources/src/test/resources/static-analysis/static-analysis.properties[`static-analysis.properties`]) that can be used by multiple static analysis tools.
+
+IMPORTANT: Jacoco Maven plugin is configured mainly directly in `pom.xml`.
+[source,xml]
+....
+          <plugin>
+            <groupId>org.jacoco</groupId>
+            <artifactId>jacoco-maven-plugin</artifactId>
+            <version>${jacoco.version}</version>
+            <executions>
+              <execution>
+                <id>default-prepare-agent</id>
+                <goals>
+                  <goal>prepare-agent</goal>
+                </goals>
+              </execution>
+              <execution>
+                <id>jacoco-report</id>
+                <phase>test</phase>
+                <goals>
+                  <goal>report</goal>
+                  <goal>check</goal>
+                </goals>
+                <configuration>
+                  <haltOnFailure>true</haltOnFailure>
+                  <rules>
+                    <rule>
+                      <element>BUNDLE</element>
+                      <limits>
+                        <limit>
+                          <counter>INSTRUCTION</counter>
+                          <value>COVEREDRATIO</value>
+                          <minimum>${jacoco.instruction.minimum}</minimum>
+                        </limit>
+                      </limits>
+                    </rule>
+                  </rules>
+                  <includes>
+                    <include>${package.replace(".", "/")}/**/*.class</include>
+                  </includes>
+                  <excludes>
+                    <exclude>${package.replace(".", "/")}/${mainSpringClassName}.class</exclude>
+                    <exclude>${package.replace(".", "/")}/configuration/**/*.class</exclude>
+                    <exclude>${package.replace(".", "/")}/autogenerated/**/*.class</exclude>
+                    <exclude>${package.replace(".", "/")}/mappers/**/*.class</exclude>
+                    <exclude>${package.replace(".", "/")}/models/**/*.class</exclude>
+                    <exclude>${package.replace(".", "/")}/logger/**/*.class</exclude>
+                  </excludes>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+....
+// TODO links to description of static analysis
+
+=== Integration tests
+
+Application properties Spring Boot profile used during integration tests is defined in https://github.com/E-bank-Dream-team/openapi-rest-archetype/blob/main/src/main/resources/archetype-resources/src/test/resources/application-it-local.properties[`application-it.properties`].
+// TODO update link

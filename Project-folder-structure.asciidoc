@@ -59,7 +59,7 @@ demo
 <5> Subpackage with preconfigured logger.
 <6> Subpackage with mappers between DB models and https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/OpenApi-specification-file#dto[Data Transfer Objects (DTO)].
 <7> DB model classes (entities).
-<8> Spring repositories for accessing DB data.
+<8> https://docs.spring.io/spring-data/data-commons/docs/current/reference/html/#repositories[Spring repositories] for accessing DB data.
 <9> Subpackage with service layer.
 <10> Application properties and configuration files.
 <11> Folder with https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/OpenApi-specification-file[OpenApi specification] file.

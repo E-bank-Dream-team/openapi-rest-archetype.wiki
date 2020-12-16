@@ -9,7 +9,7 @@ Contract testing will keep the APIs you produce and consume from breaking unexpe
 The *Provider* is an application responsible for publishing an API; 
 while *Client* of the Provider is another application using (consuming) said API.
 
-image:https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/images/consumer-driven-contract/Slide2.PNG["Contract test"]
+image:https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/images/Slide2.PNG["Contract test"]
 
 [TIP]
 *Contract tests* are used to validate request and response API schema and *not the business logic*. 

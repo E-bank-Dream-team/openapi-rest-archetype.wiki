@@ -38,7 +38,7 @@ Architecture tests use also https://github.com/E-bank-Dream-team/openapi-rest-ar
 
 Contract tests definitions for testing REST controllers alignment with OpenApi specification are stored under https://github.com/E-bank-Dream-team/openapi-rest-archetype/tree/main/src/main/resources/archetype-resources/src/test/resources/contracts/rest[`contracts/rest/`] folder.
 
-// TODO contract tests description link
+See https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Contract-tests[contract tests description] for more information.
 
 === Static analysis
 

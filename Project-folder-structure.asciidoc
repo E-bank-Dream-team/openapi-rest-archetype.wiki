@@ -19,56 +19,62 @@ demo
 ├───ci          // <1>
 │   └───jenkins
 ├───docker      // <2>
+├───resources   // <3>
+│   └───git     // <4>
+│       ├───hooks
+│       └───scripts
 └───src
     ├───main
     │   ├───java
     │   │   └───com
     │   │       └───example
-    │   │           ├───configuration       // <3>
-    │   │           ├───controllers         // <4>
-    │   │           ├───logger              // <5>
-    │   │           ├───mappers             // <6>
-    │   │           ├───models              // <7>
-    │   │           ├───repositories        // <8>
-    │   │           └───services            // <9>
-    │   └───resources               // <10>
-    │       ├───api                 // <11>
-    │       └───db                  // <12>
+    │   │           ├───configuration       // <5>
+    │   │           ├───controllers         // <6>
+    │   │           ├───logger              // <7>
+    │   │           ├───mappers             // <8>
+    │   │           ├───models              // <9>
+    │   │           ├───repositories        // <10>
+    │   │           └───services            // <11>
+    │   └───resources               // <12>
+    │       ├───api                 // <13>
+    │       └───db                  // <14>
     │           ├───migration
     │           └───populate
     └───test
         ├───java
         │   └───com
         │       └───example
-        │           ├───api             // <13>
-        │           ├───arch            // <14>
-        │           ├───integration     // <15>
-        │           │   └───serenity    // <16>
+        │           ├───api             // <15>
+        │           ├───arch            // <16>
+        │           ├───integration     // <17>
+        │           │   └───serenity    // <18>
         │           │       └───steps
-        │           └───services        // <17>
-        └───resources                   // <18>
+        │           └───services        // <19>
+        └───resources                   // <20>
             ├───arch-unit-frozen
             ├───contracts
-            │   └───rest                // <19>
-            └───static-analysis         // <20>
+            │   └───rest                // <21>
+            └───static-analysis         // <22>
 ----
 <1> Folder for example CI scripts.
 <2> Folder with example https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Docker-image[dockerfile for building basic docker image] with application.
-<3> Spring configuration classes.
-<4> Spring controllers.
-<5> Subpackage with preconfigured logger.
-<6> Subpackage with https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/OpenApi-specification-file#mappers[mappers] between DB models and https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/OpenApi-specification-file#dto[Data Transfer Objects (DTO)].
-<7> DB model classes (entities).
-<8> https://docs.spring.io/spring-data/data-commons/docs/current/reference/html/#repositories[Spring repositories] for accessing DB data.
-<9> Subpackage with service layer.
-<10> https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Configuration-files[Application properties and configuration files].
-<11> Folder with https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/OpenApi-specification-file[OpenApi specification] file.
-<12> DB scripts for mocking database with https://flywaydb.org/[Flyway] and https://www.h2database.com/html/main.html[H2 database].
-<13> Package for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Contract-tests#generate[base classes] for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Contract-tests[contract tests].
-<14> Package for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Architecture-tests[architecture tests].
-<15> Package for integration tests.
-<16> Subpackage for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Test-results-reporting#serenity[Serenity base test and Serenity steps definitions].
-<17> Package for service classes unit tests.
-<18> https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Configuration-files#test-configuration[Application properties and configuration files].
-<19> Folder for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Configuration-files#contract-tests[contract tests definitions].
-<20> Folder with https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Configuration-files#static-analysis[configuration files for static analysis tools].
+<3> Folder with additional [development resources].
+<4> [Git hooks] configuration.
+<5> Spring configuration classes.
+<6> Spring controllers.
+<7> Subpackage with preconfigured logger.
+<8> Subpackage with https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/OpenApi-specification-file#mappers[mappers] between DB models and https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/OpenApi-specification-file#dto[Data Transfer Objects (DTO)].
+<9> DB model classes (entities).
+<10> https://docs.spring.io/spring-data/data-commons/docs/current/reference/html/#repositories[Spring repositories] for accessing DB data.
+<11> Subpackage with service layer.
+<12> https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Configuration-files[Application properties and configuration files].
+<13> Folder with https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/OpenApi-specification-file[OpenApi specification] file.
+<14> DB scripts for mocking database with https://flywaydb.org/[Flyway] and https://www.h2database.com/html/main.html[H2 database].
+<15> Package for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Contract-tests#generate[base classes] for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Contract-tests[contract tests].
+<16> Package for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Architecture-tests[architecture tests].
+<17> Package for integration tests.
+<18> Subpackage for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Test-results-reporting#serenity[Serenity base test and Serenity steps definitions].
+<19> Package for service classes unit tests.
+<20> https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Configuration-files#test-configuration[Application properties and configuration files].
+<21> Folder for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Configuration-files#contract-tests[contract tests definitions].
+<22> Folder with https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Configuration-files#static-analysis[configuration files for static analysis tools].

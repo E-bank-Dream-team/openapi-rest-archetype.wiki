@@ -22,7 +22,7 @@ It can help You to define this list of xref:why[Why] questions.
 
 ==== Defined rule: basic coding style
 
-File rules to validate this style link:https://github.com/lstefaniszyn/e-bank_/blob/main/src/test/java/com/example/ebank/arch/CodingRulesTest.java[link]
+File rules to validate this style link:https://github.com/E-bank-Dream-team/openapi-rest-archetype/blob/main/src/main/resources/archetype-resources/src/test/java/arch/CodingRulesTest.java[link]
 
 * Be aware not to throw Generic Exception
 * Use Java.time instead Joda Time

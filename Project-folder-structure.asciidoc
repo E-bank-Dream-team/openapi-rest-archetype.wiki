@@ -59,7 +59,7 @@ demo
 <1> Folder for example CI scripts.
 <2> Folder with example https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Docker-image[dockerfile for building basic docker image] with application.
 <3> Folder with additional [development resources].
-<4> [Git hooks] configuration.
+<4> https://github.com/E-bank-Dream-team/openapi-rest-archetype/blob/main/src/main/resources/archetype-resources/resources/git/README.adoc[Git hooks] configuration.
 <5> Spring configuration classes.
 <6> Spring controllers.
 <7> Subpackage with preconfigured logger.

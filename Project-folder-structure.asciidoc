@@ -65,7 +65,7 @@ demo
 <11> Folder with https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/OpenApi-specification-file[OpenApi specification] file.
 <12> DB scripts for mocking database with https://flywaydb.org/[Flyway] and https://www.h2database.com/html/main.html[H2 database].
 <13> Package for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Contract-tests#generate[base classes] for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Contract-tests[contract tests].
-<14> Package for architecture tests.
+<14> Package for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Architecture-tests[architecture tests].
 <15> Package for integration tests.
 <16> Subpackage for Serenity base test and Serenity steps definitions.
 <17> Package for service classes unit tests.

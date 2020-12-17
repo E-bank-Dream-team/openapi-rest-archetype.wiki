@@ -67,7 +67,7 @@ demo
 <13> Package for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Contract-tests#generate[base classes] for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Contract-tests[contract tests].
 <14> Package for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Architecture-tests[architecture tests].
 <15> Package for integration tests.
-<16> Subpackage for Serenity base test and Serenity steps definitions.
+<16> Subpackage for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Test-results-reporting#serenity[Serenity base test and Serenity steps definitions].
 <17> Package for service classes unit tests.
 <18> https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Configuration-files#test-configuration[Application properties and configuration files].
 <19> Folder for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Configuration-files#contract-tests[contract tests definitions].

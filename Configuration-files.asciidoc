@@ -32,7 +32,7 @@ Architecture tests are configured in https://github.com/E-bank-Dream-team/openap
 
 Architecture tests use also https://github.com/E-bank-Dream-team/openapi-rest-archetype/tree/main/src/main/resources/archetype-resources/src/test/resources/arch-unit-frozen[`arch-unit-frozen`] directory (configured in above properties file) for storing https://www.archunit.org/userguide/html/000_Index.html#_freezing_arch_rules[frozen tests].
 
-// TODO architecture tests description link
+More information on architecture testing can be found https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Architecture-tests[here].
 
 === Contract tests
 
@@ -95,9 +95,11 @@ IMPORTANT: Jacoco Maven plugin is configured mainly directly in `pom.xml`.
             </executions>
           </plugin>
 ....
-// TODO links to description of static analysis
+
+More information of what kinds of static analysis are performed can be found https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Static-analysis[here].
 
 === Integration tests
 
 Application properties Spring Boot profile used during integration tests is defined in https://github.com/E-bank-Dream-team/openapi-rest-archetype/blob/main/src/main/resources/archetype-resources/src/test/resources/application-it-local.properties[`application-it.properties`].
-// TODO update link
+
+To visualize REST queries performed during integration testing, see https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Test-results-reporting#serenity-test-case-writing[Serenity steps].

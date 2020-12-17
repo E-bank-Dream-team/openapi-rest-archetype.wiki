@@ -1,0 +1,37 @@
+:toc:
+
+= Development environment
+
+Section describes additional setup that is recommended for generated project's contributors.
+
+== Code formatter
+
+Code formatter settings (`eclipse_format_code_standards.xml`) can be found in https://github.com/E-bank-Dream-team/openapi-rest-archetype/tree/main/src/main/resources/archetype-resources/resources[resources].
+
+=== Setup in IDE
+
+==== IntelliJ
+
+. Copy path to the config file (listed above)
+. In the Intellij settings (Ctrl+Alt+S), go to Code Style
+. Next to Scheme, click Manage and then Import...
+. Select 'Eclipse XML Profile' and browse to the config file location
+
+==== Eclipse
+
+. Copy path to the config file (listed above)
+. Navigate to Window->Preferences
+. Navigate to Java->Code Style->Formatter
+. Click on Import and navigate to the to the config file location
+. Click Apply and Ok
+
+==== Visual Studio Code
+
+. Install the extension [Language Support for Java(TM) by Red Hat](https://marketplace.visualstudio.com/items?itemName=redhat.java)
+. File → Preferences → Settings → java.format.settings.url: Set URL (or local file path) pointing to Eclipse Formatter Profile file
+
+=== Git hooks
+
+Repository uses client-side git hooks that need to be configured in each development machine separately. See https://github.com/E-bank-Dream-team/openapi-rest-archetype/blob/main/src/main/resources/archetype-resources/resources/git/README.adoc[Git hooks document] for more details.
+
+Git hooks installation, though extending push time, is highly recommended.

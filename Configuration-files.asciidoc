@@ -100,6 +100,6 @@ More information of what kinds of static analysis are performed can be found htt
 
 === Integration tests
 
-Application properties Spring Boot profile used during integration tests is defined in https://github.com/E-bank-Dream-team/openapi-rest-archetype/blob/main/src/main/resources/archetype-resources/src/test/resources/application-it-local.properties[`application-it.properties`].
+Application properties Spring Boot profile used during integration tests is defined in https://github.com/E-bank-Dream-team/openapi-rest-archetype/blob/main/src/main/resources/archetype-resources/src/test/resources/application-it.properties[`application-it.properties`].
 
 To visualize REST queries performed during integration testing, see https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Test-results-reporting#serenity-test-case-writing[Serenity steps].

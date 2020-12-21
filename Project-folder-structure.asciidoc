@@ -65,7 +65,7 @@ demo
 <4> https://github.com/E-bank-Dream-team/openapi-rest-archetype/blob/main/src/main/resources/archetype-resources/resources/git/README.adoc[Git hooks] configuration.
 <5> Spring configuration classes.
 <6> Spring controllers.
-<7> Subpackage with clients for [interacting with external APIs].
+<7> Subpackage with clients for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Interacting-with-external-APIs#interacting-with-external-apis[interacting with external APIs].
 <8> Subpackage with preconfigured logger.
 <9> Subpackage with https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/OpenApi-specification-file#mappers[mappers] between DB models and https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/OpenApi-specification-file#dto[Data Transfer Objects (DTO)].
 <10> DB model classes (entities).
@@ -77,7 +77,7 @@ demo
 <16> Package for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Contract-tests#generate[base classes] for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Contract-tests[contract tests].
 <17> Package for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Architecture-tests[architecture tests].
 <18> Package for integration tests.
-<19> Interacting with [external APIs integration tests].
+<19> Interacting with https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Interacting-with-external-APIs#integration-tests[external APIs integration tests].
 <20> Subpackage for https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Test-results-reporting#serenity[Serenity base test and Serenity steps definitions].
 <21> Package for service classes unit tests.
 <22> https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Configuration-files#test-configuration[Application properties and configuration files].

@@ -1,0 +1,119 @@
+:toc:
+
+= Interacting with external APIs
+
+== Client
+
+For communicating with external APIs, we used https://cloud.spring.io/spring-cloud-netflix/multi/multi_spring-cloud-feign.html[Feign] client.
+
+Feign client allows for very fast integration with external APIs, all you need to do is to define external API's contract as an interface.
+
+*_Example_*
+
+As an example of external API, we use our https://github.com/E-bank-Dream-team/rest-date-time[`rest-date-time`] service that provides single endpoint responding with current date and time.
+
+https://github.com/E-bank-Dream-team/rest-date-time/blob/main/src/main/resources/api/openapi.yml#L32-L56[Relevant contract] looks like this:
+[source, yaml]
+....
+paths:
+    "/api/v1/dateTime":
+        get:
+            tags:
+                - date-time
+            summary: Get current date and time
+            operationId: getDateTime
+            responses:
+                "200":
+                    description: successful operation
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/DateAndTime"
+                "400":
+                    description: Invalid request format
+                    content: {}
+components:
+    schemas:
+        DateAndTime:
+            type: object
+            properties:
+                date-time:
+                    type: string
+                    format: date-time
+....
+
+Based on this contract, we can define our client https://github.com/E-bank-Dream-team/openapi-rest-archetype/blob/main/src/main/resources/archetype-resources/src/main/java/extapi/RestDateTimeClient.java[like this]:
+[source, java]
+....
+@FeignClient(name = "rest-date-time", url = "${service.rest-date-time.url}")
+public interface RestDateTimeClient {
+
+    @RequestMapping(method = RequestMethod.GET, path = "/api/v1/dateTime", consumes = "application/json")
+    RestDateTimeServiceResponseDto getDateTime();
+}
+....
+
+We can now use this client in our Spring Boot application.
+
+NOTE: There is no need to provide implementation for this interface. Implementation will be provided by Spring Boot similarly to Repositiories implementation.
+
+== Integration tests
+
+For integration testing, we can https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Contract-tests#creating-contract-tests-on-consumer-side-using-stub-runner-from-spring-cloud-contract[use stubs] https://github.com/E-bank-Dream-team/openapi-rest-archetype/wiki/Contract-tests#generate[generated] for `rest-date-time` service:
+
+[source, java]
+....
+@RunWith(SpringRunner.class)
+@AutoConfigureStubRunner(ids = "com.example:rest-date-time:0.1.0:stubs:8099", stubsMode = StubsMode.LOCAL)
+@SpringBootTest(classes = ${mainSpringClassName}.class, webEnvironment = WebEnvironment.MOCK, properties = { "service.rest-date-time.url=http://localhost:8099" })
+@DirtiesContext
+@ActiveProfiles({"mock"})
+public class RestDateTimeServiceContractIT {
+
+    @Autowired
+    private RestDateTimeClient client;
+
+    @Test
+    public void testRestDateTimeExternalApi() throws Exception {
+        RestDateTimeServiceResponseDto response = client.getDateTime();
+
+        assertThat(response).isNotNull();
+        // Date specified in contract of rest-date-time
+        assertThat(response.getDateTime()).isEqualTo("2020-12-12T11:00:00.000");
+    }
+
+}
+....
+
+NOTE: Date we compare to in our test (`"2020-12-12T11:00:00.000"`) is defined in https://github.com/E-bank-Dream-team/rest-date-time/blob/main/src/test/resources/contracts/rest/get_dateTime_OK_response.groovy#L32[`rest-date-time` service's contract tests]
+
+== Configuration
+
+Following are parts of configuration relevant to interaction with external APIs:
+
+* Feign client dependency in Maven
+[source, xml]
+....
+  <dependencies>
+    <!-- ... -->
+    <dependency>
+      <groupId>org.springframework.cloud</groupId>
+      <artifactId>spring-cloud-starter-openfeign</artifactId>
+      <version>${spring-cloud-openfeign.version}</version>
+    </dependency>
+    <!-- ... -->
+  </dependencies>
+....
+
+* Repository from where to download external API's stubs:
+[source, xml]
+....
+  <repositories>
+    <repository>
+      <id>github</id>
+      <url>https://maven.pkg.github.com/e-bank-dream-team/rest-date-time</url>
+    </repository>
+  </repositories>
+....
+
+* Application main class has to be annotated with `@EnableFeignClients`
